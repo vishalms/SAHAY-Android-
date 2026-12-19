@@ -1,10 +1,11 @@
+
 name: Build SAHAY APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'SAHAY-0.1.0-alpha08-source.zip'
+      - 'SAHAY-0.1.0-alpha09-source.zip'
       - '.github/workflows/build-sahay.yml'
 
 permissions:
@@ -37,7 +38,7 @@ jobs:
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract source
-        run: unzip -q SAHAY-0.1.0-alpha08-source.zip
+        run: unzip -q SAHAY-0.1.0-alpha09-source.zip
 
       - name: Build APK
         working-directory: SAHAY
@@ -46,6 +47,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SAHAY-alpha08-debug-APK
+          name: SAHAY-alpha09-debug-APK
           path: SAHAY/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30

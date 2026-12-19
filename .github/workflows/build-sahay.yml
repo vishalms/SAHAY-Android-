@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'SAHAY-Android-0.1.0-alpha01.zip'
+      - 'SAHAY-0.1.0-alpha01-source.zip'
       - '.github/workflows/build-sahay.yml'
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 17
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -33,28 +33,27 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           accept-android-sdk-licenses: true
-          log-accepted-android-sdk-licenses: false
           packages: 'platform-tools'
 
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract SAHAY source
-        run: unzip -q SAHAY-Android-0.1.0-alpha01.zip
+        run: unzip -q SAHAY-0.1.0-alpha01-source.zip
 
       - name: Verify project
         run: |
-          test -f SAHAY-Android/settings.gradle.kts
-          test -f SAHAY-Android/app/build.gradle.kts
+          test -f SAHAY/settings.gradle.kts
+          test -f SAHAY/app/build.gradle.kts
 
       - name: Build debug APK
-        working-directory: SAHAY-Android
+        working-directory: SAHAY
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SAHAY-debug-APK
-          path: SAHAY-Android/app/build/outputs/apk/debug/app-debug.apk
+          path: SAHAY/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
